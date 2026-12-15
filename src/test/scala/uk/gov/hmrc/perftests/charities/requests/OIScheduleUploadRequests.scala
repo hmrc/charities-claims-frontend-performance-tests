@@ -30,7 +30,7 @@ object OIScheduleUploadRequests extends ServicesConfiguration with BaseRequests 
     http("Login to auth wizard")
       .get(s"$baseUrl$redirectUrl")
       .check(status.is(303))
-      .check(header("Location").is(s"$redirectUrl$makeACharityClaim"))
+      .check(header((_: Session) => "Location": CharSequence).is(s"$redirectUrl$makeACharityClaim"))
 
   val navigateToAboutOtherIncomeSchedule: HttpRequestBuilder =
     http("Navigate to About the Other Income Schedule page")
@@ -92,7 +92,7 @@ object OIScheduleUploadRequests extends ServicesConfiguration with BaseRequests 
       .bodyPart(StringBodyPart("policy", "#{policy}"))
       .bodyPart(RawFileBodyPart("file", fileName))
       .check(status.is(303))
-      .check(header("Location").saveAs("UpscanUploadResponse"))
+      .check(header((_: Session) => "Location": CharSequence).saveAs("UpscanUploadResponse"))
 
   val getUpscanUploadResponseOI: HttpRequestBuilder =
     http(s"Upscan upload redirect")
@@ -141,9 +141,9 @@ object OIScheduleUploadRequests extends ServicesConfiguration with BaseRequests 
   val continueFromUploadedPageOI: HttpRequestBuilder =
     http("CONTINUE from your OTHER INCOME Upload Page")
       .post(s"$baseUrl$redirectUrl$uploadedOIPage")
-      .formParam("csrfToken", "#{csrfToken}")
+      .formParam("csrfToken", (session: Session) => session("csrfToken").as[String])
       .check(status.is(303))
-      .check(header("Location").saveAs("nextPageURL"))
+      .check(header((_: Session) => "Location": CharSequence).saveAs("nextPageURL"))
 
   val removeOIFromUploadedPage: HttpRequestBuilder =
     http("Navigate to remove Schedule from Uploaded OI Page that DELETES the schedule upload")
@@ -174,21 +174,21 @@ object OIScheduleUploadRequests extends ServicesConfiguration with BaseRequests 
   val clickAttachUpdatedScheduleButtonOI: HttpRequestBuilder =
     http("Click on Attach an updated Other Income Schedule Button on Problem page, that Deletes the uploaded schedule")
       .post(s"$baseUrl$redirectUrl$checkOIProblem")
-      .formParam("csrfToken", "#{csrfToken}")
+      .formParam("csrfToken", (session: Session) => session("csrfToken").as[String])
       .check(status.is(303))
 
   val selectUpdateScheduleNoOI: HttpRequestBuilder =
     http("Select Update Schedule as NO on check your OI page")
       .post(s"$baseUrl$redirectUrl$checkOISuccess")
-      .formParam("csrfToken", "#{csrfToken}")
-      .formParam("value", "false")
+      .formParam("csrfToken", (session: Session) => session("csrfToken").as[String])
+      .formParam("value", (session: Session) => "false")
       .check(status.is(303))
 
   val selectUpdateScheduleYesOI: HttpRequestBuilder =
     http("Select Update Schedule as YES on check your OI page")
       .post(s"$baseUrl$redirectUrl$checkOISuccess")
-      .formParam("csrfToken", "#{csrfToken}")
-      .formParam("value", "true")
+      .formParam("csrfToken", (session: Session) => session("csrfToken").as[String])
+      .formParam("value", (session: Session) => "true")
       .check(status.is(303))
 
   val navigateToUpdateOIWarning: HttpRequestBuilder =
@@ -201,8 +201,8 @@ object OIScheduleUploadRequests extends ServicesConfiguration with BaseRequests 
   val SelectUpdateOIWarningYes: HttpRequestBuilder =
     http("Select YES on update OI Warning page, that Deletes the uploaded schedule")
       .post(s"$baseUrl$redirectUrl$updateOIWarning")
-      .formParam("csrfToken", "#{csrfToken}")
-      .formParam("value", "true")
+      .formParam("csrfToken", (session: Session) => session("csrfToken").as[String])
+      .formParam("value", (session: Session) => "true")
       .check(status.is(303))
 
   val navigateToDeleteOIWarning: HttpRequestBuilder =
@@ -215,8 +215,8 @@ object OIScheduleUploadRequests extends ServicesConfiguration with BaseRequests 
   val SelectDeleteOIWarningYes: HttpRequestBuilder =
     http("Select YES on update OI Warning page, that Deletes the uploaded schedule")
       .post(s"$baseUrl$redirectUrl$deleteOIWarning")
-      .formParam("csrfToken", "#{csrfToken}")
-      .formParam("value", "true")
+      .formParam("csrfToken", (session: Session) => session("csrfToken").as[String])
+      .formParam("value", (session: Session) => "true")
       .check(status.is(303))
 
   val navigateToOISuccessBanner: HttpRequestBuilder =
@@ -229,7 +229,7 @@ object OIScheduleUploadRequests extends ServicesConfiguration with BaseRequests 
   val submitScheduleUploadOI: HttpRequestBuilder =
     http("CONTINUE OI Journey from Banner Page")
       .post(s"$baseUrl$redirectUrl$bannerOI")
-      .formParam("csrfToken", "#{csrfToken}")
+      .formParam("csrfToken", (session: Session) => session("csrfToken").as[String])
       .check(status.is(303))
 
 }

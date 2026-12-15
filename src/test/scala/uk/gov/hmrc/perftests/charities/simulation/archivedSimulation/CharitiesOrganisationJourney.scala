@@ -258,15 +258,15 @@ trait CharitiesOrganisationJourney extends PerformanceTestRunner with BaseReques
         navigateToMakeACharityClaim
       )
 
-  setup("UI-form-journey-1", "Repayment and Organisation Journey with Regulator Number and Auth Official") withActions (
-    UIJourneyRegulatorAuth: _*
+  setup("UI-form-journey-1", "Repayment and Organisation Journey with Regulator Number and Auth Official").withActions(
+    UIJourneyRegulatorAuth *
   )
 
   setup(
     "upload-Schedule-Exhaustive",
     "GA/OI/CB/CC schedules validated and failed validation uploads, deletion, reuploads, warnings"
-  ) withActions (
-    uploadScheduleExhaustive: _*
+  ).withActions(
+    uploadScheduleExhaustive *
   )
 
 }

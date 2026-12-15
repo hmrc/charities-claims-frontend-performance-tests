@@ -138,6 +138,6 @@ trait BaseRequests extends ServicesConfiguration {
   private val lookupRegexp = "(.*)/begin"
 
   def saveAddressLookupUrl: CheckBuilder[HttpHeaderRegexCheckType, Response] =
-    headerRegex("Location", lookupRegexp).saveAs("lookupAddressLocation")
+    headerRegex((_: Session) => "Location": CharSequence, lookupRegexp).saveAs("lookupAddressLocation")
 
 }

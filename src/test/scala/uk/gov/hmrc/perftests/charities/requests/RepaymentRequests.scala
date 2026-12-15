@@ -27,7 +27,7 @@ object RepaymentRequests extends ServicesConfiguration with BaseRequests {
     http("Login to auth wizard")
       .get(s"$baseUrlManagement$redirectUrlManagement")
       .check(status.is(303))
-      .check(header("Location").is(s"$redirectUrlManagement$charityManagementURL"))
+      .check(header((_: Session) => "Location": CharSequence).is(s"$redirectUrlManagement$charityManagementURL"))
 
   val navigateToCharityManagementOrganisation: HttpRequestBuilder =
     http("Navigate to Make a Charity Repayment Claim page")
@@ -58,8 +58,8 @@ object RepaymentRequests extends ServicesConfiguration with BaseRequests {
   val enterHMRCReferenceAgent: HttpRequestBuilder =
     http("Enter HMRC Charity reference for AGENT")
       .post(s"$baseUrl$redirectUrl$charityRefAgent")
-      .formParam("csrfToken", "#{csrfToken}")
-      .formParam("value", "A1")
+      .formParam("csrfToken", (session: Session) => session("csrfToken").as[String])
+      .formParam("value", (session: Session) => "A1")
       .check(status.is(303))
 
   val navigateToCharityNameAgent: HttpRequestBuilder =
@@ -72,8 +72,8 @@ object RepaymentRequests extends ServicesConfiguration with BaseRequests {
   val enterCharityNameAgent: HttpRequestBuilder =
     http("Enter Charity name for AGENT")
       .post(s"$baseUrl$redirectUrl$charityNameAgent")
-      .formParam("csrfToken", "#{csrfToken}")
-      .formParam("value", "Charity Name for A1")
+      .formParam("csrfToken", (session: Session) => session("csrfToken").as[String])
+      .formParam("value", (session: Session) => "Charity Name for A1")
       .check(status.is(303))
 
   val navigateToSelectClaimType: HttpRequestBuilder =
@@ -86,40 +86,40 @@ object RepaymentRequests extends ServicesConfiguration with BaseRequests {
   val selectClaimTypeNoGASDS: HttpRequestBuilder =
     http("Select type of repayment claim Page")
       .post(s"$baseUrl$redirectUrl$repaymentClaimType")
-      .formParam("csrfToken", "#{csrfToken}")
-      .formParam("value[0]", "claimingGiftAid")
-      .formParam("value[2]", "claimingTaxDeducted")
+      .formParam("csrfToken", (session: Session) => session("csrfToken").as[String])
+      .formParam("value[0]", (session: Session) => "claimingGiftAid")
+      .formParam("value[2]", (session: Session) => "claimingTaxDeducted")
       .check(status.is(303))
 
   val selectClaimTypeGASDS: HttpRequestBuilder =
     http("Select type of repayment claim Page")
       .post(s"$baseUrl$redirectUrl$repaymentClaimType")
-      .formParam("csrfToken", "#{csrfToken}")
-      .formParam("value[0]", "claimingGiftAid")
-      .formParam("value[1]", "claimingUnderGiftAidSmallDonationsScheme")
-      .formParam("value[2]", "claimingTaxDeducted")
+      .formParam("csrfToken", (session: Session) => session("csrfToken").as[String])
+      .formParam("value[0]", (session: Session) => "claimingGiftAid")
+      .formParam("value[1]", (session: Session) => "claimingUnderGiftAidSmallDonationsScheme")
+      .formParam("value[2]", (session: Session) => "claimingTaxDeducted")
       .check(status.is(303))
 
   val selectClaimTypeGAGASDS: HttpRequestBuilder =
     http("Select type of repayment claim Page")
       .post(s"$baseUrl$redirectUrl$repaymentClaimType")
-      .formParam("csrfToken", "#{csrfToken}")
-      .formParam("value[0]", "claimingGiftAid")
-      .formParam("value[1]", "claimingUnderGiftAidSmallDonationsScheme")
+      .formParam("csrfToken", (session: Session) => session("csrfToken").as[String])
+      .formParam("value[0]", (session: Session) => "claimingGiftAid")
+      .formParam("value[1]", (session: Session) => "claimingUnderGiftAidSmallDonationsScheme")
       .check(status.is(303))
 
   val selectClaimTypeGASDSOnly: HttpRequestBuilder =
     http("Select type of repayment claim Page")
       .post(s"$baseUrl$redirectUrl$repaymentClaimType")
-      .formParam("csrfToken", "#{csrfToken}")
-      .formParam("value[1]", "claimingUnderGiftAidSmallDonationsScheme")
+      .formParam("csrfToken", (session: Session) => session("csrfToken").as[String])
+      .formParam("value[1]", (session: Session) => "claimingUnderGiftAidSmallDonationsScheme")
       .check(status.is(303))
 
   val selectClaimTypeGAOnly: HttpRequestBuilder =
     http("Select type of repayment claim Page")
       .post(s"$baseUrl$redirectUrl$repaymentClaimType")
-      .formParam("csrfToken", "#{csrfToken}")
-      .formParam("value[0]", "claimingGiftAid")
+      .formParam("csrfToken", (session: Session) => session("csrfToken").as[String])
+      .formParam("value[0]", (session: Session) => "claimingGiftAid")
       .check(status.is(303))
 
   val navigateToGASDSCheckbox: HttpRequestBuilder =
@@ -132,25 +132,25 @@ object RepaymentRequests extends ServicesConfiguration with BaseRequests {
   val selectGASDSAllYes: HttpRequestBuilder =
     http("Select Yes on claim GASDS for Top-up/Community buildings/Connected Charity")
       .post(s"$baseUrl$redirectUrl$repaymentClaimTypeGASDS")
-      .formParam("csrfToken", "#{csrfToken}")
-      .formParam("value[0]", "topUp")
-      .formParam("value[2]", "communityBuildings")
-      .formParam("value[3]", "connectedCharity")
+      .formParam("csrfToken", (session: Session) => session("csrfToken").as[String])
+      .formParam("value[0]", (session: Session) => "topUp")
+      .formParam("value[2]", (session: Session) => "communityBuildings")
+      .formParam("value[3]", (session: Session) => "connectedCharity")
       .check(status.is(303))
 
   val selectGASDScbTopup: HttpRequestBuilder =
     http("Select Yes on claim GASDS for Top-up/Community buildings/Connected Charity")
       .post(s"$baseUrl$redirectUrl$repaymentClaimTypeGASDS")
-      .formParam("csrfToken", "#{csrfToken}")
-      .formParam("value[0]", "topUp")
-      .formParam("value[2]", "communityBuildings")
+      .formParam("csrfToken", (session: Session) => session("csrfToken").as[String])
+      .formParam("value[0]", (session: Session) => "topUp")
+      .formParam("value[2]", (session: Session) => "communityBuildings")
       .check(status.is(303))
 
   val selectGASDSTopUP: HttpRequestBuilder =
     http("Select Yes on claim GASDS for Top-up only")
       .post(s"$baseUrl$redirectUrl$repaymentClaimTypeGASDS")
-      .formParam("csrfToken", "#{csrfToken}")
-      .formParam("value[0]", "topUp")
+      .formParam("csrfToken", (session: Session) => session("csrfToken").as[String])
+      .formParam("value[0]", (session: Session) => "topUp")
       .check(status.is(303))
 
   val navigateToGASDSOverclaimed: HttpRequestBuilder =
@@ -163,8 +163,8 @@ object RepaymentRequests extends ServicesConfiguration with BaseRequests {
   val selectGASDSOverclaimedYes: HttpRequestBuilder =
     http("Select Yes on change a previous Gift Aid Small Donations Scheme claim?")
       .post(s"$baseUrl$redirectUrl$gasdsPreviousOverclaimed")
-      .formParam("csrfToken", "#{csrfToken}")
-      .formParam("value", "true")
+      .formParam("csrfToken", (session: Session) => session("csrfToken").as[String])
+      .formParam("value", (session: Session) => "true")
       .check(status.is(303))
 
   val navigateToHaveClaimReference: HttpRequestBuilder =
@@ -184,8 +184,8 @@ object RepaymentRequests extends ServicesConfiguration with BaseRequests {
   val selectReference: HttpRequestBuilder =
     http("Enter If you have a claim reference number")
       .post(s"$baseUrl$redirectUrl$haveClaimReference")
-      .formParam("csrfToken", "#{csrfToken}")
-      .formParam("value", "true")
+      .formParam("csrfToken", (session: Session) => session("csrfToken").as[String])
+      .formParam("value", (session: Session) => "true")
       .check(status.is(303))
 
   val navigateToEnterClaimReferenceNumber: HttpRequestBuilder =
@@ -205,14 +205,14 @@ object RepaymentRequests extends ServicesConfiguration with BaseRequests {
   val enterClaimReferenceValue: HttpRequestBuilder =
     http("Enter If you have a claim reference number")
       .post(s"$baseUrl$redirectUrl$enterClaimReferenceNumber")
-      .formParam("csrfToken", "#{csrfToken}")
-      .formParam("value", "112233aaffddee44ggrr")
+      .formParam("csrfToken", (session: Session) => session("csrfToken").as[String])
+      .formParam("value", (session: Session) => "112233aaffddee44ggrr")
       .check(status.is(303))
 
   val navigateToCheckYourRepaymentClaim: HttpRequestBuilder =
     http("Navigate to Check Your Answers Page for Repayment Claim")
       .get(s"$baseUrl$redirectUrl$repaymentCYA")
-      .formParam("csrfToken", "#{csrfToken}")
+      .formParam("csrfToken", (session: Session) => session("csrfToken").as[String])
       .check(status.is(200))
       .check(saveCsrfToken())
       .check(regex("Check your repayment claim"))
@@ -220,7 +220,7 @@ object RepaymentRequests extends ServicesConfiguration with BaseRequests {
   val navigateToCheckYourRepaymentClaimAgent: HttpRequestBuilder =
     http("Navigate to Agent's CYA Page for Repayment Claim")
       .get(s"$baseUrl$redirectUrl$repaymentCYA")
-      .formParam("csrfToken", "#{csrfToken}")
+      .formParam("csrfToken", (session: Session) => session("csrfToken").as[String])
       .check(status.is(200))
       .check(saveCsrfToken())
       .check(regex("Check repayment claim details"))
@@ -228,7 +228,7 @@ object RepaymentRequests extends ServicesConfiguration with BaseRequests {
   val submitRepaymentClaim: HttpRequestBuilder =
     http("Submit Repayment Claim")
       .post(s"$baseUrl$redirectUrl$repaymentCYA")
-      .formParam("csrfToken", "#{csrfToken}")
+      .formParam("csrfToken", (session: Session) => session("csrfToken").as[String])
       .check(status.is(303))
 
 }

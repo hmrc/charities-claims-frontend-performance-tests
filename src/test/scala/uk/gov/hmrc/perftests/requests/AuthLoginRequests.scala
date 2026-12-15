@@ -20,7 +20,7 @@ import io.gatling.core.Predef._
 import io.gatling.http.Predef._
 import io.gatling.http.request.builder.HttpRequestBuilder
 import uk.gov.hmrc.performance.conf.ServicesConfiguration
-import uk.gov.hmrc.perftests.charities.requests.{BaseRequests, OrganisationDetailsRequests, RepaymentRequests}
+import uk.gov.hmrc.perftests.charities.requests.BaseRequests
 
 object AuthLoginRequests extends ServicesConfiguration with BaseRequests {
 
@@ -34,35 +34,35 @@ object AuthLoginRequests extends ServicesConfiguration with BaseRequests {
   def authLogInForOrg: HttpRequestBuilder =
     http("Login as an GG sign-in")
       .post(authLoginStubUrl)
-      .formParam("redirectionUrl", redirectUrlManagement)
-      .formParam("csrfToken", "#{csrfToken}")
-      .formParam("credentialStrength", "strong")
-      .formParam("authorityId", "")
-      .formParam("confidenceLevel", "50")
-      .formParam("affinityGroup", "Organisation")
-      .formParam("enrolment[0].name", "HMRC-CHAR-ORG")
-      .formParam("enrolment[0].taxIdentifier[0].name", "CHARID")
-      .formParam("enrolment[0].taxIdentifier[0].value", "OR123")
-      .formParam("enrolment[0].state", "Activated")
+      .formParam("redirectionUrl", (session: Session) => redirectUrlManagement)
+      .formParam("csrfToken", (session: Session) => session("csrfToken").as[String])
+      .formParam("credentialStrength", (session: Session) => "strong")
+      .formParam("authorityId", (session: Session) => "")
+      .formParam("confidenceLevel", (session: Session) => "50")
+      .formParam("affinityGroup", (session: Session) => "Organisation")
+      .formParam("enrolment[0].name", (session: Session) => "HMRC-CHAR-ORG")
+      .formParam("enrolment[0].taxIdentifier[0].name", (session: Session) => "CHARID")
+      .formParam("enrolment[0].taxIdentifier[0].value", (session: Session) => "OR123")
+      .formParam("enrolment[0].state", (session: Session) => "Activated")
       .check(status.is(303))
-      .check(header("Location").is(redirectUrlManagement))
+      .check(header((_: Session) => "Location": CharSequence).is(redirectUrlManagement))
 
   def authLogInForAgent: HttpRequestBuilder =
     http("Login as an Org")
       .post(authLoginStubUrl)
-      .formParam("redirectionUrl", redirectUrlManagement)
-      .formParam("csrfToken", "#{csrfToken}")
-      .formParam("credentialStrength", "strong")
-      .formParam("credentialRole", "User")
-      .formParam("authorityId", "")
-      .formParam("confidenceLevel", "50")
-      .formParam("affinityGroup", "Agent")
-      .formParam("enrolment[0].name", "HMRC-CHAR-AGENT")
-      .formParam("enrolment[0].taxIdentifier[0].name", "AGENTCHARID")
-      .formParam("enrolment[0].taxIdentifier[0].value", "AG123")
-      .formParam("enrolment[0].state", "Activated")
+      .formParam("redirectionUrl", (session: Session) => redirectUrlManagement)
+      .formParam("csrfToken", (session: Session) => session("csrfToken").as[String])
+      .formParam("credentialStrength", (session: Session) => "strong")
+      .formParam("credentialRole", (session: Session) => "User")
+      .formParam("authorityId", (session: Session) => "")
+      .formParam("confidenceLevel", (session: Session) => "50")
+      .formParam("affinityGroup", (session: Session) => "Agent")
+      .formParam("enrolment[0].name", (session: Session) => "HMRC-CHAR-AGENT")
+      .formParam("enrolment[0].taxIdentifier[0].name", (session: Session) => "AGENTCHARID")
+      .formParam("enrolment[0].taxIdentifier[0].value", (session: Session) => "AG123")
+      .formParam("enrolment[0].state", (session: Session) => "Activated")
       .check(status.is(303))
-      .check(header("Location").is(redirectUrlManagement))
+      .check(header((_: Session) => "Location": CharSequence).is(redirectUrlManagement))
       .check(status.saveAs("statusCode"))
 
   def loginToService(
@@ -74,6 +74,6 @@ object AuthLoginRequests extends ServicesConfiguration with BaseRequests {
     http(name)
       .get(s"$baseUrlManagement$redirectUrlManagement")
       .check(status.is(303))
-      .check(header("Location").is(expectedLocation))
+      .check(header((_: Session) => "Location": CharSequence).is(expectedLocation))
 
 }

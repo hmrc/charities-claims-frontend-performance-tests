@@ -30,7 +30,7 @@ object DeclarationRequests extends ServicesConfiguration with BaseRequests {
     http("Redirect to Register your Charity for excepted via adjustments page redirect")
       .get(s"$baseUrl$redirectUrl$declarationAdjustment")
       .check(status.is(303))
-      .check(header("Location").saveAs("RegisterPageLocation"))
+      .check(header((_: Session) => "Location": CharSequence).saveAs("RegisterPageLocation"))
 
   val navigateToRegisterCharityFromAdjustment: HttpRequestBuilder =
     http("Navigate to Register your Charity for excepted via adjustments page")
@@ -42,8 +42,8 @@ object DeclarationRequests extends ServicesConfiguration with BaseRequests {
   val selectNoContinueRegister: HttpRequestBuilder =
     http("Select No, Continue on Register your charity page")
       .post(s"$baseUrl$redirectUrl$declarationRegister")
-      .formParam("csrfToken", "#{csrfToken}")
-      .formParam("value", "false")
+      .formParam("csrfToken", (session: Session) => session("csrfToken").as[String])
+      .formParam("value", (session: Session) => "false")
       .check(status.is(303))
 
   val navigateToWhatAdjustmentsToClaim: HttpRequestBuilder =
@@ -56,8 +56,8 @@ object DeclarationRequests extends ServicesConfiguration with BaseRequests {
   val enterAdjustmentText: HttpRequestBuilder =
     http("Enter Adjustment Details")
       .post(s"$baseUrl$redirectUrl$declarationAdjustment")
-      .formParam("csrfToken", "#{csrfToken}")
-      .formParam("value", "Adjustments details previously overclaimed by mistake")
+      .formParam("csrfToken", (session: Session) => session("csrfToken").as[String])
+      .formParam("value", (session: Session) => "Adjustments details previously overclaimed by mistake")
       .check(status.is(303))
 
   val navigateToDeclaration: HttpRequestBuilder =
@@ -70,7 +70,7 @@ object DeclarationRequests extends ServicesConfiguration with BaseRequests {
   val submitClaimDeclaration: HttpRequestBuilder =
     http("Submit Claim Declaration")
       .post(s"$baseUrl$redirectUrl$declarationPage")
-      .formParam("csrfToken", "#{csrfToken}")
+      .formParam("csrfToken", (session: Session) => session("csrfToken").as[String])
       .check(status.is(303))
 
   val navigateToClaimComplete: HttpRequestBuilder =
