@@ -30,7 +30,7 @@ object CBScheduleUploadRequests extends ServicesConfiguration with BaseRequests 
     http("Login to auth wizard")
       .get(s"$baseUrl$redirectUrl")
       .check(status.is(303))
-      .check(header("Location").is(s"$redirectUrl$makeACharityClaim"))
+      .check(header((_: Session) => "Location": CharSequence).is(s"$redirectUrl$makeACharityClaim"))
 
   val navigateToAboutCommunityBuildingsSchedule: HttpRequestBuilder =
     http("Navigate to About the Community Buildings Schedule page")
@@ -92,7 +92,7 @@ object CBScheduleUploadRequests extends ServicesConfiguration with BaseRequests 
       .bodyPart(StringBodyPart("policy", "#{policy}"))
       .bodyPart(RawFileBodyPart("file", fileName))
       .check(status.is(303))
-      .check(header("Location").saveAs("UpscanUploadResponse"))
+      .check(header((_: Session) => "Location": CharSequence).saveAs("UpscanUploadResponse"))
 
   val getUpscanUploadResponseCB: HttpRequestBuilder =
     http(s"Upscan upload redirect")
@@ -141,9 +141,9 @@ object CBScheduleUploadRequests extends ServicesConfiguration with BaseRequests 
   val continueFromUploadedPageCB: HttpRequestBuilder =
     http("CONTINUE from your COMMUNITY BUILDINGS Upload Page")
       .post(s"$baseUrl$redirectUrl$uploadedCBPage")
-      .formParam("csrfToken", "#{csrfToken}")
+      .formParam("csrfToken", (session: Session) => session("csrfToken").as[String])
       .check(status.is(303))
-      .check(header("Location").saveAs("nextPageURL"))
+      .check(header((_: Session) => "Location": CharSequence).saveAs("nextPageURL"))
 
   val removeCBFromUploadedPage: HttpRequestBuilder =
     http("Navigate to remove Schedule from Uploaded CB Page that DELETES the schedule upload")
@@ -176,21 +176,21 @@ object CBScheduleUploadRequests extends ServicesConfiguration with BaseRequests 
       "Click on Attach an updated Community Buildings Schedule Button on Problem page, that Deletes the uploaded schedule"
     )
       .post(s"$baseUrl$redirectUrl$checkCBProblem")
-      .formParam("csrfToken", "#{csrfToken}")
+      .formParam("csrfToken", (session: Session) => session("csrfToken").as[String])
       .check(status.is(303))
 
   val selectUpdateScheduleNoCB: HttpRequestBuilder =
     http("Select Update Schedule as NO on check your CB page")
       .post(s"$baseUrl$redirectUrl$checkCBSuccess")
-      .formParam("csrfToken", "#{csrfToken}")
-      .formParam("value", "false")
+      .formParam("csrfToken", (session: Session) => session("csrfToken").as[String])
+      .formParam("value", (session: Session) => "false")
       .check(status.is(303))
 
   val selectUpdateScheduleYesCB: HttpRequestBuilder =
     http("Select Update Schedule as YES on check your CB page")
       .post(s"$baseUrl$redirectUrl$checkCBSuccess")
-      .formParam("csrfToken", "#{csrfToken}")
-      .formParam("value", "true")
+      .formParam("csrfToken", (session: Session) => session("csrfToken").as[String])
+      .formParam("value", (session: Session) => "true")
       .check(status.is(303))
 
   val navigateToUpdateCBWarning: HttpRequestBuilder =
@@ -203,8 +203,8 @@ object CBScheduleUploadRequests extends ServicesConfiguration with BaseRequests 
   val SelectUpdateCBWarningYes: HttpRequestBuilder =
     http("Select YES on update CB Warning page, that Deletes the uploaded schedule")
       .post(s"$baseUrl$redirectUrl$updateCBWarning")
-      .formParam("csrfToken", "#{csrfToken}")
-      .formParam("value", "true")
+      .formParam("csrfToken", (session: Session) => session("csrfToken").as[String])
+      .formParam("value", (session: Session) => "true")
       .check(status.is(303))
 
   val navigateToDeleteCBWarning: HttpRequestBuilder =
@@ -217,8 +217,8 @@ object CBScheduleUploadRequests extends ServicesConfiguration with BaseRequests 
   val SelectDeleteCBWarningYes: HttpRequestBuilder =
     http("Select YES on update CB Warning page, that Deletes the uploaded schedule")
       .post(s"$baseUrl$redirectUrl$deleteCBWarning")
-      .formParam("csrfToken", "#{csrfToken}")
-      .formParam("value", "true")
+      .formParam("csrfToken", (session: Session) => session("csrfToken").as[String])
+      .formParam("value", (session: Session) => "true")
       .check(status.is(303))
 
   val navigateToCBSuccessBanner: HttpRequestBuilder =
@@ -231,7 +231,7 @@ object CBScheduleUploadRequests extends ServicesConfiguration with BaseRequests 
   val submitScheduleUploadCB: HttpRequestBuilder =
     http("CONTINUE CB Journey from Banner Page")
       .post(s"$baseUrl$redirectUrl$bannerCB")
-      .formParam("csrfToken", "#{csrfToken}")
+      .formParam("csrfToken", (session: Session) => session("csrfToken").as[String])
       .check(status.is(303))
 
 }

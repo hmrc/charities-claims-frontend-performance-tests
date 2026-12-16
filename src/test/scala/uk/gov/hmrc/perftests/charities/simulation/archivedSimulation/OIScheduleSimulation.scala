@@ -118,12 +118,12 @@ trait OIScheduleSimulation extends PerformanceTestRunner with BaseRequests {
         navigateToMakeACharityClaim
       )
 
-  setup("oi-journey-1", "Other Income schedule upload journey with success") withActions (
-    uploadOIScheduleHappyPath: _*
+  setup("oi-journey-1", "Other Income schedule upload journey with success").withActions(
+    uploadOIScheduleHappyPath *
   )
 
-  setup("oi-journey-2", "Other Income schedule upload journey with validation failed file to Errors page") withActions (
-    uploadOIScheduleErrorPage: _*
+  setup("oi-journey-2", "Other Income schedule upload journey with validation failed file to Errors page").withActions(
+    uploadOIScheduleErrorPage *
   )
 
 }

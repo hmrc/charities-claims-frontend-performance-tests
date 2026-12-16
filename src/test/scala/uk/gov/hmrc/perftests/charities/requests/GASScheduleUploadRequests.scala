@@ -18,7 +18,6 @@ package uk.gov.hmrc.perftests.charities.requests
 
 import io.gatling.core.Predef._
 import io.gatling.core.action.builder.ActionBuilder
-import io.gatling.core.structure.ChainBuilder
 import io.gatling.http.Predef._
 import io.gatling.http.request.builder.HttpRequestBuilder
 import uk.gov.hmrc.performance.conf.ServicesConfiguration
@@ -31,7 +30,7 @@ object GASScheduleUploadRequests extends ServicesConfiguration with BaseRequests
     http("Login to auth wizard")
       .get(s"$baseUrl$redirectUrl")
       .check(status.is(303))
-      .check(header("Location").is(s"$redirectUrl$makeACharityClaim"))
+      .check(header((_: Session) => "Location": CharSequence).is(s"$redirectUrl$makeACharityClaim"))
 
   val navigateToAboutGiftAidSchedule: HttpRequestBuilder =
     http("Navigate to About the Gift Aid Schedule page")
@@ -93,7 +92,7 @@ object GASScheduleUploadRequests extends ServicesConfiguration with BaseRequests
       .bodyPart(StringBodyPart("policy", "#{policy}"))
       .bodyPart(RawFileBodyPart("file", fileName))
       .check(status.is(303))
-      .check(header("Location").saveAs("UpscanUploadResponse"))
+      .check(header((_: Session) => "Location": CharSequence).saveAs("UpscanUploadResponse"))
 
   val getUpscanUploadResponseGAS: HttpRequestBuilder =
     http(s"Upscan upload redirect")
@@ -142,9 +141,9 @@ object GASScheduleUploadRequests extends ServicesConfiguration with BaseRequests
   val continueFromUploadedPageGAS: HttpRequestBuilder =
     http("CONTINUE from your GIFT AID Upload Page")
       .post(s"$baseUrl$redirectUrl$uploadedGASPage")
-      .formParam("csrfToken", "#{csrfToken}")
+      .formParam("csrfToken", (session: Session) => session("csrfToken").as[String])
       .check(status.is(303))
-      .check(header("Location").saveAs("nextPageURL"))
+      .check(header((_: Session) => "Location": CharSequence).saveAs("nextPageURL"))
 
   val removeGASFromUploadedPage: HttpRequestBuilder =
     http("Navigate to remove Schedule from Uploaded GAS Page that DELETES the schedule upload")
@@ -175,21 +174,21 @@ object GASScheduleUploadRequests extends ServicesConfiguration with BaseRequests
   val clickAttachUpdatedScheduleButtonGAS: HttpRequestBuilder =
     http("Click on Attach an updated Gift Aid Schedule Button on Problem page, that Deletes the uploaded schedule")
       .post(s"$baseUrl$redirectUrl$checkGASProblem")
-      .formParam("csrfToken", "#{csrfToken}")
+      .formParam("csrfToken", (session: Session) => session("csrfToken").as[String])
       .check(status.is(303))
 
   val selectUpdateScheduleNoGAS: HttpRequestBuilder =
     http("Select Update Schedule as NO on check your GAS page")
       .post(s"$baseUrl$redirectUrl$checkGASSuccess")
-      .formParam("csrfToken", "#{csrfToken}")
-      .formParam("value", "false")
+      .formParam("csrfToken", (session: Session) => session("csrfToken").as[String])
+      .formParam("value", (session: Session) => "false")
       .check(status.is(303))
 
   val selectUpdateScheduleYesGAS: HttpRequestBuilder =
     http("Select Update Schedule as YES on check your GAS page")
       .post(s"$baseUrl$redirectUrl$checkGASSuccess")
-      .formParam("csrfToken", "#{csrfToken}")
-      .formParam("value", "true")
+      .formParam("csrfToken", (session: Session) => session("csrfToken").as[String])
+      .formParam("value", (session: Session) => "true")
       .check(status.is(303))
 
   val navigateToUpdateGASWarning: HttpRequestBuilder =
@@ -202,8 +201,8 @@ object GASScheduleUploadRequests extends ServicesConfiguration with BaseRequests
   val SelectUpdateGASWarningYes: HttpRequestBuilder =
     http("Select YES on update GAS Warning page, that Deletes the uploaded schedule")
       .post(s"$baseUrl$redirectUrl$updateGASWarning")
-      .formParam("csrfToken", "#{csrfToken}")
-      .formParam("value", "true")
+      .formParam("csrfToken", (session: Session) => session("csrfToken").as[String])
+      .formParam("value", (session: Session) => "true")
       .check(status.is(303))
 
   val navigateToDeleteGASWarning: HttpRequestBuilder =
@@ -216,8 +215,8 @@ object GASScheduleUploadRequests extends ServicesConfiguration with BaseRequests
   val SelectDeleteGASWarningYes: HttpRequestBuilder =
     http("Select YES on update GAS Warning page, that Deletes the uploaded schedule")
       .post(s"$baseUrl$redirectUrl$deleteGASWarning")
-      .formParam("csrfToken", "#{csrfToken}")
-      .formParam("value", "true")
+      .formParam("csrfToken", (session: Session) => session("csrfToken").as[String])
+      .formParam("value", (session: Session) => "true")
       .check(status.is(303))
 
   val navigateToGASSuccessBanner: HttpRequestBuilder =
@@ -230,7 +229,7 @@ object GASScheduleUploadRequests extends ServicesConfiguration with BaseRequests
   val submitScheduleUploadGAS: HttpRequestBuilder =
     http("CONTINUE GAS Journey from Banner Page")
       .post(s"$baseUrl$redirectUrl$bannerGAS")
-      .formParam("csrfToken", "#{csrfToken}")
+      .formParam("csrfToken", (session: Session) => session("csrfToken").as[String])
       .check(status.is(303))
 
 }

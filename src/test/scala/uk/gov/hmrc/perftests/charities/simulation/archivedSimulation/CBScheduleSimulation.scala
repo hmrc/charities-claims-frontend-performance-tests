@@ -126,15 +126,15 @@ trait CBScheduleSimulation extends PerformanceTestRunner with BaseRequests {
         navigateToMakeACharityClaim
       )
 
-  setup("cb-journey-1", "Community Buildings schedule upload journey with success") withActions (
-    uploadCBScheduleHappyPath: _*
+  setup("cb-journey-1", "Community Buildings schedule upload journey with success").withActions(
+    uploadCBScheduleHappyPath *
   )
 
   setup(
     "cb-journey-2",
     "Community Buildings schedule upload journey with validation failed file to Errors page"
-  ) withActions (
-    uploadCBScheduleErrorPage: _*
+  ).withActions(
+    uploadCBScheduleErrorPage *
   )
 
 }

@@ -58,8 +58,8 @@ object GASDSRequests extends ServicesConfiguration with BaseRequests {
   val enterAdjustmentAmountGASDS: HttpRequestBuilder =
     http("Enter your Adjustment Amount page")
       .post(s"$baseUrl$redirectUrl$adjustmentGASDS")
-      .formParam("csrfToken", "#{csrfToken}")
-      .formParam("amount", amountForAll)
+      .formParam("csrfToken", (session: Session) => session("csrfToken").as[String])
+      .formParam("amount", (session: Session) => amountForAll)
       .check(status.is(303))
 
   val navigateToCYAAdjustmentGASDS: HttpRequestBuilder =
@@ -93,8 +93,8 @@ object GASDSRequests extends ServicesConfiguration with BaseRequests {
   val enterTaxYear1GASDS: HttpRequestBuilder =
     http("Enter which Tax Year 1 GASDS")
       .post(s"$baseUrl$redirectUrl$taxyear1GASDS")
-      .formParam("csrfToken", "#{csrfToken}")
-      .formParam("value", TaxYear)
+      .formParam("csrfToken", (session: Session) => session("csrfToken").as[String])
+      .formParam("value", (session: Session) => TaxYear)
       .check(status.is(303))
 
   val navigateToAmount1GASDS: HttpRequestBuilder =
@@ -114,8 +114,8 @@ object GASDSRequests extends ServicesConfiguration with BaseRequests {
   val enterAmount1GASDS: HttpRequestBuilder =
     http("Enter tax year 1 Amount")
       .post(s"$baseUrl$redirectUrl$amount1GASDS")
-      .formParam("csrfToken", "#{csrfToken}")
-      .formParam("amount", amountForAll)
+      .formParam("csrfToken", (session: Session) => session("csrfToken").as[String])
+      .formParam("amount", (session: Session) => amountForAll)
       .check(status.is(303))
 
   val navigateToCYATaxYear1GASDS: HttpRequestBuilder =
@@ -142,8 +142,8 @@ object GASDSRequests extends ServicesConfiguration with BaseRequests {
   val selectSecondYearYes: HttpRequestBuilder =
     http("Select claim for tax year 2 as YES")
       .post(s"$baseUrl$redirectUrl$claimaddedGASDS")
-      .formParam("csrfToken", "#{csrfToken}")
-      .formParam("value", "true")
+      .formParam("csrfToken", (session: Session) => session("csrfToken").as[String])
+      .formParam("value", (session: Session) => "true")
       .check(status.is(303))
 
   val navigateToTaxYear2GASDS: HttpRequestBuilder =
@@ -163,8 +163,8 @@ object GASDSRequests extends ServicesConfiguration with BaseRequests {
   val enterTaxYear2GASDS: HttpRequestBuilder =
     http("Enter which Tax Year 2 GASDS")
       .post(s"$baseUrl$redirectUrl$taxyear2GASDS")
-      .formParam("csrfToken", "#{csrfToken}")
-      .formParam("value", previousTaxYear)
+      .formParam("csrfToken", (session: Session) => session("csrfToken").as[String])
+      .formParam("value", (session: Session) => previousTaxYear)
       .check(status.is(303))
 
   val navigateToAmount2GASDS: HttpRequestBuilder =
@@ -184,8 +184,8 @@ object GASDSRequests extends ServicesConfiguration with BaseRequests {
   val enterAmount2GASDS: HttpRequestBuilder =
     http("Enter tax year 2 Amount")
       .post(s"$baseUrl$redirectUrl$amount2GASDS")
-      .formParam("csrfToken", "#{csrfToken}")
-      .formParam("amount", amountForAll)
+      .formParam("csrfToken", (session: Session) => session("csrfToken").as[String])
+      .formParam("amount", (session: Session) => amountForAll)
       .check(status.is(303))
 
   val navigateToCYATaxYear2GASDS: HttpRequestBuilder =
@@ -212,8 +212,8 @@ object GASDSRequests extends ServicesConfiguration with BaseRequests {
   val selectThirdYearYes: HttpRequestBuilder =
     http("Select claim for tax year 3 as YES")
       .post(s"$baseUrl$redirectUrl$claimaddedGASDS")
-      .formParam("csrfToken", "#{csrfToken}")
-      .formParam("value", "true")
+      .formParam("csrfToken", (session: Session) => session("csrfToken").as[String])
+      .formParam("value", (session: Session) => "true")
       .check(status.is(303))
 
   val navigateToTaxYear3GASDS: HttpRequestBuilder =
@@ -233,8 +233,8 @@ object GASDSRequests extends ServicesConfiguration with BaseRequests {
   val enterTaxYear3GASDS: HttpRequestBuilder =
     http("Enter which Tax Year 3 GASDS")
       .post(s"$baseUrl$redirectUrl$taxyear3GASDS")
-      .formParam("csrfToken", "#{csrfToken}")
-      .formParam("value", earliestTaxYear)
+      .formParam("csrfToken", (session: Session) => session("csrfToken").as[String])
+      .formParam("value", (session: Session) => earliestTaxYear)
       .check(status.is(303))
 
   val navigateToAmount3GASDS: HttpRequestBuilder =
@@ -254,8 +254,8 @@ object GASDSRequests extends ServicesConfiguration with BaseRequests {
   val enterAmount3GASDS: HttpRequestBuilder =
     http("Enter tax year 3 Amount")
       .post(s"$baseUrl$redirectUrl$amount3GASDS")
-      .formParam("csrfToken", "#{csrfToken}")
-      .formParam("amount", amountForAll)
+      .formParam("csrfToken", (session: Session) => session("csrfToken").as[String])
+      .formParam("amount", (session: Session) => amountForAll)
       .check(status.is(303))
 
   val navigateToCYATaxYear3GASDS: HttpRequestBuilder =
@@ -296,7 +296,7 @@ object GASDSRequests extends ServicesConfiguration with BaseRequests {
   val submitGASDSDetails: HttpRequestBuilder =
     http("Submit GASDS Details")
       .post(s"$baseUrl$redirectUrl$cyaFinalGASDS")
-      .formParam("csrfToken", "#{csrfToken}")
+      .formParam("csrfToken", (session: Session) => session("csrfToken").as[String])
       .check(status.is(303))
 
 }

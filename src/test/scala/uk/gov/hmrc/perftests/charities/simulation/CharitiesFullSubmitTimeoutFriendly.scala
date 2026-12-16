@@ -193,21 +193,21 @@ trait CharitiesFullSubmitTimeoutFriendly extends PerformanceTestRunner with Base
   setup(
     "schedule-journey-org-schedule-submit",
     "Gift Aid schedule upload and submission"
-  ) withActions (
-    schedule1UploadSubmissions: _*
+  ).withActions(
+    schedule1UploadSubmissions *
   )
 
   setup(
     "schedule-journey-org-timeout-friendly",
     "Gift Aid schedule upload only"
-  ) withActions (
-    GiftAidScheduleUpload: _*
+  ).withActions(
+    GiftAidScheduleUpload *
   )
 
   setup(
     "journey-gasds-org-submission",
     "GASDS claim submission without any schedule upload"
-  ) withActions (
-    GASDSSubmission: _*
+  ).withActions(
+    GASDSSubmission *
   )
 }

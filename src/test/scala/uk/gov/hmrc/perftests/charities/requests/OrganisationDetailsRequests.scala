@@ -40,22 +40,22 @@ object OrganisationDetailsRequests extends ServicesConfiguration with BaseReques
   val selectNotRegistered: HttpRequestBuilder =
     http("Select charity is not registered with a regulator")
       .post(s"$baseUrl$redirectUrl$nameOfCharityRegulator")
-      .formParam("csrfToken", "#{csrfToken}")
-      .formParam("value", "None")
+      .formParam("csrfToken", (session: Session) => session("csrfToken").as[String])
+      .formParam("value", (session: Session) => "None")
       .check(status.is(303))
 
   val selectScottishRegistered: HttpRequestBuilder =
     http("Select charity scottish as regulator name")
       .post(s"$baseUrl$redirectUrl$nameOfCharityRegulator")
-      .formParam("csrfToken", "#{csrfToken}")
-      .formParam("value", "Scottish")
+      .formParam("csrfToken", (session: Session) => session("csrfToken").as[String])
+      .formParam("value", (session: Session) => "Scottish")
       .check(status.is(303))
 
   val selectEnglandWalesRegistered: HttpRequestBuilder =
     http("Select charity England and Wales as regulator name")
       .post(s"$baseUrl$redirectUrl$nameOfCharityRegulator")
-      .formParam("csrfToken", "#{csrfToken}")
-      .formParam("value", "EnglandAndWales")
+      .formParam("csrfToken", (session: Session) => session("csrfToken").as[String])
+      .formParam("value", (session: Session) => "EnglandAndWales")
       .check(status.is(303))
 
   val navigateToWhyNotRegistered: HttpRequestBuilder =
@@ -68,22 +68,22 @@ object OrganisationDetailsRequests extends ServicesConfiguration with BaseReques
   val selectLowIncome: HttpRequestBuilder =
     http("Select charity LowIncome")
       .post(s"$baseUrl$redirectUrl$charityNotRegistered")
-      .formParam("csrfToken", "#{csrfToken}")
-      .formParam("value", "LowIncome")
+      .formParam("csrfToken", (session: Session) => session("csrfToken").as[String])
+      .formParam("value", (session: Session) => "LowIncome")
       .check(status.is(303))
 
   val selectCharityExcepted: HttpRequestBuilder =
     http("Select charity Your Charity is Excepted")
       .post(s"$baseUrl$redirectUrl$charityNotRegistered")
-      .formParam("csrfToken", "#{csrfToken}")
-      .formParam("value", "Excepted")
+      .formParam("csrfToken", (session: Session) => session("csrfToken").as[String])
+      .formParam("value", (session: Session) => "Excepted")
       .check(status.is(303))
 
   val selectCharityExempt: HttpRequestBuilder =
     http("Select charity Your Charity is exempt")
       .post(s"$baseUrl$redirectUrl$charityNotRegistered")
-      .formParam("csrfToken", "#{csrfToken}")
-      .formParam("value", "Exempt")
+      .formParam("csrfToken", (session: Session) => session("csrfToken").as[String])
+      .formParam("value", (session: Session) => "Exempt")
       .check(status.is(303))
 
   val navigateToCharityExcepted: HttpRequestBuilder =
@@ -117,8 +117,8 @@ object OrganisationDetailsRequests extends ServicesConfiguration with BaseReques
   val enterRegulatorNumber: HttpRequestBuilder =
     http("Enter your regulator number page")
       .post(s"$baseUrl$redirectUrl$charityRegulatorNumber")
-      .formParam("csrfToken", "#{csrfToken}")
-      .formParam("value", "44334433665577883344")
+      .formParam("csrfToken", (session: Session) => session("csrfToken").as[String])
+      .formParam("value", (session: Session) => "44334433665577883344")
       .check(status.is(303))
 
   val navigateToCorporateTrustee: HttpRequestBuilder =
@@ -131,15 +131,15 @@ object OrganisationDetailsRequests extends ServicesConfiguration with BaseReques
   val selectCorporateTrusteeYes: HttpRequestBuilder =
     http("Select Corporate Trustee as YES")
       .post(s"$baseUrl$redirectUrl$corporateTrustee")
-      .formParam("csrfToken", "#{csrfToken}")
-      .formParam("value", "true")
+      .formParam("csrfToken", (session: Session) => session("csrfToken").as[String])
+      .formParam("value", (session: Session) => "true")
       .check(status.is(303))
 
   val selectCorporateTrusteeNo: HttpRequestBuilder =
     http("Select Corporate Trustee as NO")
       .post(s"$baseUrl$redirectUrl$corporateTrustee")
-      .formParam("csrfToken", "#{csrfToken}")
-      .formParam("value", "false")
+      .formParam("csrfToken", (session: Session) => session("csrfToken").as[String])
+      .formParam("value", (session: Session) => "false")
       .check(status.is(303))
 
   val navigateToCorporateTrusteeUKAddress: HttpRequestBuilder =
@@ -152,8 +152,8 @@ object OrganisationDetailsRequests extends ServicesConfiguration with BaseReques
   val selectCorporateTrusteeUKAddressNo: HttpRequestBuilder =
     http("Select Corporate Trustee UK Address as No")
       .post(s"$baseUrl$redirectUrl$corporateTrusteeAddress")
-      .formParam("csrfToken", "#{csrfToken}")
-      .formParam("value", "false")
+      .formParam("csrfToken", (session: Session) => session("csrfToken").as[String])
+      .formParam("value", (session: Session) => "false")
       .check(status.is(303))
 
   val navigateToCorporateTrusteeDetails: HttpRequestBuilder =
@@ -166,12 +166,13 @@ object OrganisationDetailsRequests extends ServicesConfiguration with BaseReques
   val enterCorporateTrusteeDetails: HttpRequestBuilder =
     http("Enter Corporate trustee Details")
       .post(s"$baseUrl$redirectUrl$corporateTrusteeDetails")
-      .formParam("csrfToken", "#{csrfToken}")
+      .formParam("csrfToken", (session: Session) => session("csrfToken").as[String])
       .formParam(
         "nameOfCorporateTrustee",
-        "Service information  region    visited  link    Charities Claims151532  Language switcher  navigation landmark    list  with 2 items  current  ENG  visited  lin"
+        (session: Session) =>
+          "Service information  region    visited  link    Charities Claims151532  Language switcher  navigation landmark    list  with 2 items  current  ENG  visited  lin"
       )
-      .formParam("corporateTrusteeDaytimeTelephoneNumber", "456891234567891234567891239122")
+      .formParam("corporateTrusteeDaytimeTelephoneNumber", (session: Session) => "456891234567891234567891239122")
       .check(status.is(303))
 
   val navigateToAuthorisedOfficialUKAddress: HttpRequestBuilder =
@@ -184,8 +185,8 @@ object OrganisationDetailsRequests extends ServicesConfiguration with BaseReques
   val selectAuthorisedOfficialUKAddressYes: HttpRequestBuilder =
     http("Select authorised Official UK Address as Yes")
       .post(s"$baseUrl$redirectUrl$authorisedOfficialAddress")
-      .formParam("csrfToken", "#{csrfToken}")
-      .formParam("value", "true")
+      .formParam("csrfToken", (session: Session) => session("csrfToken").as[String])
+      .formParam("value", (session: Session) => "true")
       .check(status.is(303))
 
   val navigateToAuthorisedOfficialDetails: HttpRequestBuilder =
@@ -198,12 +199,12 @@ object OrganisationDetailsRequests extends ServicesConfiguration with BaseReques
   val enterAuthorisedOfficialDetails: HttpRequestBuilder =
     http("Enter Authorised Official Details")
       .post(s"$baseUrl$redirectUrl$authorisedOfficialDetails")
-      .formParam("csrfToken", "#{csrfToken}")
-      .formParam("title", "Miss")
-      .formParam("firstName", "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa")
-      .formParam("lastName", "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb")
-      .formParam("phoneNumber", "456891234563456789123456789122")
-      .formParam("postcode", "AA1 1AA")
+      .formParam("csrfToken", (session: Session) => session("csrfToken").as[String])
+      .formParam("title", (session: Session) => "Miss")
+      .formParam("firstName", (session: Session) => "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa")
+      .formParam("lastName", (session: Session) => "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb")
+      .formParam("phoneNumber", (session: Session) => "456891234563456789123456789122")
+      .formParam("postcode", (session: Session) => "AA1 1AA")
       .check(status.is(303))
 
   val navigateToSendPaymentToAgent: HttpRequestBuilder =
@@ -216,15 +217,15 @@ object OrganisationDetailsRequests extends ServicesConfiguration with BaseReques
   val selectAgentNomineeAgent: HttpRequestBuilder =
     http("Select Agent/Nominee")
       .post(s"$baseUrl$redirectUrl$sendPaymentToAgent")
-      .formParam("csrfToken", "#{csrfToken}")
-      .formParam("value", "taxAgent")
+      .formParam("csrfToken", (session: Session) => session("csrfToken").as[String])
+      .formParam("value", (session: Session) => "taxAgent")
       .check(status.is(303))
 
   val selectCASCAgent: HttpRequestBuilder =
     http("Select Charity/CASC")
       .post(s"$baseUrl$redirectUrl$sendPaymentToAgent")
-      .formParam("csrfToken", "#{csrfToken}")
-      .formParam("value", "business")
+      .formParam("csrfToken", (session: Session) => session("csrfToken").as[String])
+      .formParam("value", (session: Session) => "business")
       .check(status.is(303))
 
   val navigateToTelephoneAgent: HttpRequestBuilder =
@@ -237,8 +238,8 @@ object OrganisationDetailsRequests extends ServicesConfiguration with BaseReques
   val enterTelephoneAgent: HttpRequestBuilder =
     http("Enter telephone number of agent")
       .post(s"$baseUrl$redirectUrl$telephoneAgent")
-      .formParam("csrfToken", "#{csrfToken}")
-      .formParam("value", "456891234567891234567891239122")
+      .formParam("csrfToken", (session: Session) => session("csrfToken").as[String])
+      .formParam("value", (session: Session) => "456891234567891234567891239122")
       .check(status.is(303))
 
   val navigateToUKAddressAgent: HttpRequestBuilder =
@@ -251,8 +252,8 @@ object OrganisationDetailsRequests extends ServicesConfiguration with BaseReques
   val selectUKAddressYesAgent: HttpRequestBuilder =
     http("Select YES for Agent's UK Address")
       .post(s"$baseUrl$redirectUrl$UKAddressAgent")
-      .formParam("csrfToken", "#{csrfToken}")
-      .formParam("value", "true")
+      .formParam("csrfToken", (session: Session) => session("csrfToken").as[String])
+      .formParam("value", (session: Session) => "true")
       .check(status.is(303))
 
   val navigateToPostcodeAgent: HttpRequestBuilder =
@@ -265,8 +266,8 @@ object OrganisationDetailsRequests extends ServicesConfiguration with BaseReques
   val enterPostcodeAgent: HttpRequestBuilder =
     http("Enter Agent's Postcode")
       .post(s"$baseUrl$redirectUrl$postcodeAgent")
-      .formParam("csrfToken", "#{csrfToken}")
-      .formParam("value", "AA1 1AA")
+      .formParam("csrfToken", (session: Session) => session("csrfToken").as[String])
+      .formParam("value", (session: Session) => "AA1 1AA")
       .check(status.is(303))
 
   val navigateToCheckYourOrganisationDetails: HttpRequestBuilder =
@@ -286,7 +287,7 @@ object OrganisationDetailsRequests extends ServicesConfiguration with BaseReques
   val submitOrganisationDetails: HttpRequestBuilder =
     http("Submit Organisation Details")
       .post(s"$baseUrl$redirectUrl$organisationCYA")
-      .formParam("csrfToken", "#{csrfToken}")
+      .formParam("csrfToken", (session: Session) => session("csrfToken").as[String])
       .check(status.is(303))
 
 }

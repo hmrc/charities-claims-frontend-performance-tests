@@ -230,14 +230,14 @@ trait CharitiesOrganisationFullSubmission extends PerformanceTestRunner with Bas
   setup(
     "UI-GASDS-journey-1",
     "Full Submission Journey with Regulator Number and Auth Official with GASDS Top Up only, no uploads"
-  ) withActions (
-    UIJourneyTOPUPRegulatorAuth: _*
+  ).withActions(
+    UIJourneyTOPUPRegulatorAuth *
   )
 
   setup(
     "schedule-journey-all-iterations",
     "GASDS/GA/OI/CB/CC valid schedules only"
-  ) withActions (
-    scheduleUploadAllIterations: _*
+  ).withActions(
+    scheduleUploadAllIterations *
   )
 }

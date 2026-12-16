@@ -238,14 +238,14 @@ trait CharitiesAgentFullSubmission extends PerformanceTestRunner with BaseReques
   setup(
     "Agent-UI-GASDS-journey-1",
     "Agent's full Submission Journey with Regulator Number and Auth Official with GASDS Top Up only, no uploads"
-  ) withActions (
-    AgentUIJourneyTOPUPRegulatorAuth: _*
+  ).withActions(
+    AgentUIJourneyTOPUPRegulatorAuth *
   )
 
   setup(
     "Agent-schedule-journey-all-iterations",
     "Agent's GASDS/GA/OI/CB/CC valid schedules only"
-  ) withActions (
-    AgentScheduleUploadAllIterations: _*
+  ).withActions(
+    AgentScheduleUploadAllIterations *
   )
 }
